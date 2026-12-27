@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --bg: #f0e4cc; --surface: #faf3e3; --raised: #e8d9bb; --deep: #e3d2b0;
+  --ink: #2b1a1c; --muted: #64503f; --line: #cbb48a; --gold: #7a5516; --glow: #a9782a;
+  --plum: #4a2a5e; --on-plum: #fbf3e0; --wine: #7b2a47; --good: #2c663f; --focus: #7a5516;
+  --chart: #94681c; --shelf: #6b4636; --shelf-edge: #4a2e24;
+  /* Ilustraciones: biblioteca de día */
+  --sc-wall: #8a6248; --sc-wood: #5b382a; --sc-wood2: #6f4735; --sc-dark: #3a221a;
+  --sc-sky: #f6d9a0; --sc-sky2: #e9b878; --sc-star: #fff6dc; --sc-light: #ffe9b8; --sc-orb: #fff4d2;
+  --veil: #f0e4cc;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #0f0b16; --surface: #1b1028; --raised: #30203d; --deep: #141629;
+  --ink: #f5ead5; --muted: #d8c9b0; --line: #4d3a4b; --gold: #c8a45d; --glow: #ebcb85;
+  --plum: #652d46; --on-plum: #f5ead5; --wine: #eba3b6; --good: #a5cfa6; --focus: #ebcb85;
+  --chart: #c8a45d; --shelf: #38241f; --shelf-edge: #1d110f;
+  --sc-wall: #1b1028; --sc-wood: #38241f; --sc-wood2: #4a2f28; --sc-dark: #120b14;
+  --sc-sky: #141629; --sc-sky2: #30203d; --sc-star: #ebcb85; --sc-light: #f2b56b; --sc-orb: #f5ead5;
+  --veil: #0f0b16;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-deep: var(--deep);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line); --color-gold: var(--gold);
+  --color-glow: var(--glow); --color-plum: var(--plum); --color-on-plum: var(--on-plum); --color-wine: var(--wine);
+  --color-good: var(--good);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-logo: 'Cinzel', Georgia, serif;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-padding-top: 6rem; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+    background: var(--bg);
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.12; text-wrap: balance; font-variant-numeric: lining-nums; }
+  h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.3rem; }
+  button, summary, [role='tab'] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  ::selection { background: var(--plum); color: var(--on-plum); }
+}
+
+@layer components {
+  /* Grano fino, como papel o cuero */
+  .grain { position: relative; isolation: isolate; }
+  .grain::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; border-radius: inherit;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; }
+  /* Marco de encuadernación: filete interior */
+  .bound { position: relative; }
+  .bound::after { content: ''; position: absolute; inset: 6px; border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); border-radius: 2px; pointer-events: none; }
+  .wood {
+    --ink: #f5ead5; --muted: #dccab0; --line: #6a4a3a; --gold: #d3b06b; --focus: #ebcb85; color: var(--ink);
+    background: repeating-linear-gradient(91deg, transparent 0 46px, rgb(0 0 0 / .2) 47px 48px), repeating-linear-gradient(89.4deg, rgb(255 220 170 / .02) 0 3px, transparent 3px 9px), #2b1a18;
+  }
+  /* Tabla de estante bajo cada portada */
+  .shelf { border-bottom: 12px solid var(--shelf); box-shadow: 0 3px 0 var(--shelf-edge), 0 14px 18px -8px rgb(0 0 0 / .35); }
+  .cover { display: block; position: relative; border-radius: 2px 4px 4px 2px; overflow: hidden; box-shadow: 0 10px 22px -6px rgb(0 0 0 / .55), 0 2px 4px rgb(0 0 0 / .3); }
+  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .28), rgb(255 255 255 / .16) 3%, transparent 8%); pointer-events: none; }
+  .lift { transition: transform .3s ease, filter .3s ease; transform-origin: bottom; }
+  a:hover > .lift, a:focus-visible > .lift { transform: translateY(-7px) rotate(-.6deg); filter: brightness(1.07) drop-shadow(0 0 14px rgb(235 203 133 / .3)); }
+  .nums { font-variant-numeric: tabular-nums lining-nums; }
+  .serif-num { font-family: var(--font-serif); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+  .field { width: 100%; min-height: 42px; padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
+  .field:hover { border-color: var(--gold); }
+  .field::placeholder { color: var(--muted); opacity: .8; }
+  .link { color: var(--gold); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent); text-underline-offset: 4px; }
+  .link:hover { text-decoration-color: currentColor; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: .85rem; }
+  th, td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+}
+
+.mote { animation: mote 7s ease-in-out infinite; }
+@keyframes mote { 0%, 100% { opacity: 0; transform: translateY(8px); } 50% { opacity: .85; transform: translateY(-14px); } }
+.flame { animation: flame 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes flame { 0%, 100% { opacity: .75; } 45% { opacity: 1; } 60% { opacity: .82; } }
+.door { transition: transform 2.4s cubic-bezier(.45, .05, .2, 1) .3s; backface-visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .mote { opacity: .5; }
+}
