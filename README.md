@@ -1,5 +1,7 @@
 # Arcanum
 
+![El armario de la entrada, con las puertas abiertas a la biblioteca](docs/img/entrada.png)
+
 Tu biblioteca personal, con aspecto de biblioteca secreta. Lleva los libros, mangas y cómics que tienes y los que quieres, y compara sus precios en librerías de Chile.
 
 Cada persona instala su propia copia, con su base de datos y una sola cuenta. No hay un servidor compartido: tus datos quedan en tu proyecto de Supabase.
@@ -12,6 +14,39 @@ Cada persona instala su propia copia, con su base de datos y una sola cuenta. No
 - Avisa dentro de la aplicación cuando baja un precio.
 - Registra lecturas, avance por páginas, compras, metas y presupuesto.
 - Importa y exporta en Excel y CSV.
+
+## Cómo se ve
+
+Las capturas son de la demostración: los precios, compras y lecturas son ficticios.
+
+| Inicio | Mi biblioteca |
+|---|---|
+| ![Inicio, con la lectura en curso](docs/img/inicio.png) | ![Estantes con los ejemplares](docs/img/biblioteca.png) |
+
+| Precios de un libro | En el celular |
+|---|---|
+| ![Ofertas de un libro en varias tiendas](docs/img/precios.png) | <img src="docs/img/celular.png" alt="Inicio en un celular" width="260"> |
+
+## Cómo se usa
+
+1. **Agrega un libro.** Busca por título, autor o ISBN, o pega el enlace de una tienda compatible para completar sus datos y su precio. Los tomos de una serie se pueden agregar juntos.
+2. **Compara.** En la ficha, la pestaña **Precios** busca el libro en las tiendas que lo permiten. Lo que falte se agrega con su enlace o a mano.
+3. **Espera una baja.** Crea una alerta por cualquier baja, por porcentaje o por un precio objetivo.
+4. **Registra la compra.** El libro sale de la wishlist, entra en la biblioteca y sus alertas se detienen.
+5. **Lee.** Anota la página en que vas; Arcanum calcula el avance y las metas del año.
+
+| Sección | Para qué sirve |
+|---|---|
+| Inicio | Lectura en curso y resumen |
+| Wishlist | Lo que quieres conseguir |
+| Mi biblioteca | Los ejemplares que tienes |
+| Series | Mangas, cómics y sagas: qué tomos tienes y cuáles faltan |
+| Mis lecturas | Avance por páginas y relecturas |
+| Comparador de precios | Las ofertas de toda la wishlist |
+| Alertas | Avisos de bajas |
+| Finanzas | Gastos, con despacho, y presupuesto |
+| Estadísticas | Libros y páginas por mes |
+| Configuración | Metas, tema, revisión diaria y respaldos |
 
 ## Probarla sin crear cuentas
 
@@ -34,6 +69,27 @@ Funciona con los planes gratuitos de Supabase y Vercel, dentro de sus límites.
 4. Si quieres usarla desde el celular, [publícala en Vercel](docs/06-publicar-en-vercel.md).
 
 No te saltes el cierre del registro ni la cuenta autorizada: son lo que protege tus datos.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  A[Navegador<br>React] -->|correo y contraseña| B[(Supabase<br>base de datos)]
+  A -->|buscar o leer un enlace| C[Funciones<br>feria y precios]
+  A -->|datos y portadas| E[Open Library]
+  C -->|consultas con pausas| D[Tiendas]
+  F[Tarea diaria] --> C
+  C -->|precios de la wishlist| B
+```
+
+- **La aplicación** corre en tu navegador. Vercel solo entrega sus archivos; tus datos no pasan por ahí.
+- **La base de datos** guarda todo y solo responde a la cuenta autorizada. Cada tabla tiene su regla de acceso.
+- **Las funciones** consultan las tiendas, porque el navegador no puede hacerlo directamente. Revisan `robots.txt` antes de leer.
+- **La tarea diaria**, si la activas, revisa cada mañana los libros de la wishlist que tienen ISBN o un enlace guardado.
+
+Cuando llega un precio nuevo, la base lo guarda en el historial y, si cumple una alerta, crea el aviso. Si una tienda falla, se conserva su último precio con la fecha.
+
+Un mismo libro puede tener varias ediciones, reconocidas por su ISBN. Cada precio pertenece a una edición, para no comparar libros distintos.
 
 ## Claves
 
