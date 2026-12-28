@@ -41,4 +41,13 @@ export function setTheme(theme: Theme) {
   try { localStorage.setItem('arcanum-tema', theme); } catch { /* almacenamiento bloqueado: dura hasta recargar */ }
   notify();
 }
+/** El dispositivo pide menos movimiento: la entrada se salta, salvo que se elija verla en Configuración. */
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ENTRANCE = 'arcanum-entrada';
+export const entrance = () => { try { return localStorage.getItem(ENTRANCE) === '1'; } catch { return false; } };
+export function setEntrance(on: boolean) {
+  try { localStorage.setItem(ENTRANCE, on ? '1' : '0'); } catch { /* almacenamiento bloqueado: sigue la preferencia del dispositivo */ }
+  notify();
+}
+export const useEntrance = () => useSyncExternalStore(subscribe, entrance);
 export const useTheme = () => useSyncExternalStore(subscribe, current);

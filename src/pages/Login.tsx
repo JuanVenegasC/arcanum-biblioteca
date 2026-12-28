@@ -4,7 +4,7 @@ import { Cabinet } from '@/art/Cabinet';
 import { Emblem, Flourish } from '@/art/Emblem';
 import { Button, Field } from '@/components/ui';
 import { DEMO } from '@/lib/env';
-import { enterDemo, signIn, useAuth } from '@/lib/session';
+import { calm, enterDemo, entrance, signIn, useAuth } from '@/lib/session';
 import { db } from '@/lib/supabase';
 
 /** Duración de la entrada, en milisegundos: abrir y mirar, y luego cruzar. Un toque la salta. */
@@ -13,13 +13,13 @@ const LOOK = 3400, CROSS = 600;
 export default function Login() {
   const navigate = useNavigate(), auth = useAuth(), timer = useRef(0), cabinet = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'idle' | 'busy' | 'open' | 'cross'>('idle'), [move, setMove] = useState(''), [forgot, setForgot] = useState(false), [error, setError] = useState(''), [sent, setSent] = useState(false);
-  useEffect(() => { document.title = 'Entrar · Arcanum'; void import('./Dashboard'); return () => clearTimeout(timer.current); }, []);
+  useEffect(() => { document.title = 'Entrar · Arcanum'; void import('./Dashboard'); if (entrance()) document.documentElement.dataset.entrance = ''; return () => { clearTimeout(timer.current); delete document.documentElement.dataset.entrance; }; }, []);
   if (auth === 'loading') return null;
   if (auth === 'in' && phase === 'idle') return <Navigate to="/dashboard" replace />;
   const open = phase === 'open' || phase === 'cross', enter = () => { clearTimeout(timer.current); navigate('/dashboard'); };
   const openDoors = () => {
     setPhase('open');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !cabinet.current) return enter();
+    if ((calm() && !entrance()) || !cabinet.current) return enter();
     // El armario avanza al centro de la pantalla y crece hasta que quepan las puertas abiertas.
     (document.activeElement as HTMLElement | null)?.blur();
     const box = cabinet.current.getBoundingClientRect(), w = document.documentElement.clientWidth, h = window.innerHeight;

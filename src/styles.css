@@ -90,6 +90,7 @@
 .door { transition: transform 2.4s cubic-bezier(.45, .05, .2, 1) .3s; backface-visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  /* La entrada se anima igual si se eligió verla en Configuración. */
+  html:not([data-entrance]) *, html:not([data-entrance]) *::before, html:not([data-entrance]) *::after { animation: none !important; transition-duration: .01ms !important; }
   .mote { opacity: .5; }
 }
